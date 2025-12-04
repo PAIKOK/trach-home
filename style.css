@@ -1,0 +1,312 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f0f23 0%, #1a0f2b 50%, #2a1a3d 100%);
+    color: #ffffff;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+.background-shapes {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.shape {
+    position: absolute;
+    opacity: 0.2;
+    animation: float 20s infinite linear;
+}
+
+/* Pre-defined shapes with more variety */
+.shape-1 {
+    width: 80px;
+    height: 80px;
+    top: 10%;
+    left: -10%;
+    animation-duration: 25s;
+    background: linear-gradient(45deg, rgba(138, 43, 226, 0.15), rgba(255, 20, 147, 0.15));
+    border-radius: 50%;
+}
+
+.shape-2 {
+    width: 120px;
+    height: 120px;
+    top: 60%;
+    right: -10%;
+    animation-duration: 30s;
+    animation-direction: reverse;
+    background: linear-gradient(45deg, rgba(255, 20, 147, 0.2), rgba(138, 43, 226, 0.2));
+    border-radius: 30%;
+}
+
+.shape-3 {
+    width: 60px;
+    height: 60px;
+    top: 30%;
+    left: 10%;
+    animation-duration: 35s;
+    background: linear-gradient(45deg, rgba(147, 112, 219, 0.18), rgba(255, 20, 147, 0.12));
+    border-radius: 50%;
+}
+
+.shape-4 {
+    width: 100px;
+    height: 100px;
+    bottom: 20%;
+    right: 20%;
+    animation-duration: 28s;
+    background: linear-gradient(135deg, rgba(138, 43, 226, 0.22), rgba(255, 105, 180, 0.18));
+    border-radius: 20%;
+}
+
+.shape-5 {
+    width: 40px;
+    height: 40px;
+    top: 70%;
+    left: 20%;
+    animation-duration: 22s;
+    background: linear-gradient(90deg, rgba(255, 20, 147, 0.25), rgba(138, 43, 226, 0.15));
+    border-radius: 50%;
+}
+
+.shape-6 {
+    width: 90px;
+    height: 90px;
+    bottom: 40%;
+    left: -5%;
+    animation-duration: 32s;
+    background: linear-gradient(45deg, rgba(147, 112, 219, 0.2), rgba(255, 20, 147, 0.2));
+    border-radius: 40%;
+}
+
+/* NEW: Particle layer for extra sparkle */
+.particles {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: rgba(255, 20, 147, 0.6);
+    border-radius: 50%;
+    animation: sparkle 4s infinite ease-in-out;
+}
+
+@keyframes float {
+    0% {
+        transform: translateX(0) translateY(0) rotate(0deg) scale(1);
+        opacity: 0.2;
+    }
+
+    50% {
+        opacity: 0.4;
+        transform: translateX(50vw) translateY(-25vh) rotate(180deg) scale(1.2);
+    }
+
+    100% {
+        transform: translateX(100vw) translateY(-50vh) rotate(360deg) scale(0.8);
+        opacity: 0.1;
+    }
+}
+
+@keyframes sparkle {
+
+    0%,
+    100% {
+        transform: scale(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    50% {
+        transform: scale(1.5) rotate(180deg);
+        opacity: 1;
+    }
+}
+
+.main-content {
+    position: relative;
+    z-index: 2;
+}
+
+/* Hero Section */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 2rem;
+    transform: translateZ(0);
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.hero-title {
+    font-size: clamp(3rem, 8vw, 6rem);
+    color: #ffffff;
+    text-shadow: 0 0 30px rgba(138, 43, 226, 0.5);
+    margin-bottom: 1.5rem;
+    transform: translateZ(0);
+}
+
+.hero-tagline {
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    color: #b8b8ff;
+    margin-bottom: 3rem;
+    opacity: 0.9;
+}
+
+.cta-button {
+    display: inline-block;
+    padding: 1.2rem 3rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: linear-gradient(135deg, #8a2be2, #ff1493);
+    border: none;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform: translateZ(0);
+    box-shadow: 0 10px 30px rgba(138, 43, 226, 0.4);
+}
+
+.cta-button:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 20px 40px rgba(138, 43, 226, 0.6);
+    filter: brightness(1.1);
+}
+
+/* Features Section */
+.features {
+    padding: 8rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-size: clamp(2rem, 5vw, 3rem);
+    text-align: center;
+    margin-bottom: 4rem;
+    background: linear-gradient(135deg, #ffffff, #b8b8ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.feature-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform: translateZ(0);
+    opacity: 0;
+    transform: translateY(50px);
+}
+
+.feature-card.animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.feature-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: #ffffff;
+}
+
+.feature-card p {
+    color: #b8b8ff;
+    line-height: 1.6;
+}
+
+/* Hover Effects for Cards */
+.feature-card:hover {
+    transform: translateY(-10px) scale(1.02) rotateX(5deg) rotateY(5deg);
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(138, 43, 226, 0.5);
+    box-shadow: 0 25px 50px rgba(138, 43, 226, 0.3);
+}
+
+/* Footer Styles */
+.footer {
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    padding: 2rem 2rem;
+    color: #b8b8ff;
+    font-size: 0.9rem;
+    position: relative;
+    z-index: 3;
+}
+
+.footer p {
+    margin: 0;
+    opacity: 0.8;
+}
+
+/* Parallax */
+.hero {
+    will-change: transform;
+}
+
+.hero-content {
+    will-change: transform;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .features {
+        padding: 4rem 1rem;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .cta-button {
+        padding: 1rem 2.5rem;
+        font-size: 1.1rem;
+    }
+
+    .footer {
+        padding: 1.5rem 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        padding: 0 1rem;
+    }
+
+    .feature-card {
+        padding: 2rem 1.5rem;
+    }
+}
